@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -11,11 +10,21 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     font-family: 'Segoe UI', Arial, sans-serif;
     background: #080f20;
     color: white;
+}
+
+body.modal-open {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
 }
 
 header {
@@ -129,15 +138,18 @@ main {
     line-height: 1.6;
 }
 
+/* AÇILIR PENCERE */
 .modal-bg {
     display: none;
     position: fixed;
     inset: 0;
     background: #000c;
-    z-index: 10;
+    z-index: 100;
     justify-content: center;
     align-items: center;
     padding: 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .modal {
@@ -146,8 +158,10 @@ main {
     border-radius: 20px;
     width: 100%;
     max-width: 650px;
-    max-height: 85vh;
+    max-height: calc(100vh - 36px);
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     padding: 30px;
     position: relative;
     animation: appear .25s ease;
@@ -176,6 +190,7 @@ main {
     height: 36px;
     font-size: 22px;
     cursor: pointer;
+    z-index: 2;
 }
 
 .modal h2 {
@@ -212,6 +227,16 @@ main {
     line-height: 1.8;
 }
 
+.meal-box {
+    background: #1c3b43;
+    border-left: 3px solid #65c6ad;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+    color: #e0f4ed;
+    line-height: 1.9;
+}
+
 .tag {
     display: inline-block;
     background: #394e6c;
@@ -234,6 +259,19 @@ footer {
     display: none;
 }
 
+@media(max-width:600px) {
+    .modal {
+        padding: 22px;
+    }
+
+    .modal-bg {
+        padding: 10px;
+    }
+
+    .arabic {
+        font-size: 23px;
+    }
+}
 </style>
 </head>
 
@@ -255,33 +293,25 @@ footer {
 <main>
 
 <section id="ayetler">
-
     <h2 class="section-title">📖 Kur'an-ı Kerim'de Evren</h2>
-
     <p class="description">
         Aşağıdaki ayetlere tıklayarak Arapça metinlerini,
-        anlamlarını ve astronomiyle ilişkilerini inceleyebilirsin.
+        düz Türkçe anlamlarını, açıklamalarını ve astronomiyle
+        ilişkilerini inceleyebilirsin.
     </p>
-
     <div class="grid" id="ayetListesi"></div>
-
 </section>
 
 <section id="hadisler" class="hidden">
-
     <h2 class="section-title">☪ Hadislerde Gökler ve Evren</h2>
-
     <p class="description">
         Hadis kaynaklarını ve konularını inceleyebilirsin.
         Kaynak bilgisi doğrulanmamış metinler özellikle belirtilmiştir.
     </p>
-
     <div class="grid" id="hadisListesi"></div>
-
 </section>
 
 <section id="hakkinda" class="hidden">
-
     <h2 class="section-title">🔭 Proje Hakkında</h2>
 
     <div class="info">
@@ -306,12 +336,18 @@ footer {
         Bu atlas ikisini birbirine karıştırmadan ele alır.
     </div>
 
+    <div class="info">
+        <h3>Meal Hakkında</h3>
+        Bu atlasın düz meal bölümleri, ayetlerin anlamını daha
+        kolay anlaşılır şekilde aktarmak amacıyla sadeleştirilmiştir.
+        Resmî bir mealin kelimesi kelimesine aktarımı değildir.
+    </div>
 </section>
 
 </main>
 
 <div class="modal-bg" id="modalBg" onclick="disari(event)">
-    <div class="modal">
+    <div class="modal" id="modalPanel">
         <button class="close" onclick="kapat()">×</button>
         <div id="modalIcerik"></div>
     </div>
@@ -331,6 +367,7 @@ no:"11",
 baslik:"Evrenin Oluşumu",
 arapca:"ثُمَّ اسْتَوَىٰ إِلَى السَّمَاءِ وَهِيَ دُخَانٌ فَقَالَ لَهَا وَلِلْأَرْضِ ائْتِيَا طَوْعًا أَوْ كَرْهًا قَالَتَا أَتَيْنَا طَائِعِينَ",
 meal:"Sonra duman hâlinde olan göğe yöneldi. Ona ve yeryüzüne, isteyerek veya istemeyerek gelin, dedi. İkisi de isteyerek geldik, dediler.",
+duzMeal:"Allah daha sonra duman hâlindeki göğe yöneldi. Göğe ve yeryüzüne, 'İsteyerek veya istemeyerek gelin.' dedi. Onlar da 'İsteyerek geldik.' diye karşılık verdiler.",
 aciklama:"Bu ayette göğün duman hâlinde oluşundan söz edilir. Ayet, evrenin yaratılışına ilişkin dinî bir anlatım içerir.",
 astronomi:"Modern astronomide yıldızların ve galaksilerin oluşumunda gaz ve toz bulutları önemli rol oynar. Ancak ayetteki anlatımı doğrudan modern kozmoloji teorisiyle eşitlemek doğru değildir."
 },
@@ -341,6 +378,7 @@ no:"38-39",
 baslik:"Güneş ve Ay'ın Hareketleri",
 arapca:"وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَهَا ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ ۞ وَالْقَمَرَ قَدَّرْنَاهُ مَنَازِلَ حَتَّىٰ عَادَ كَالْعُرْجُونِ الْقَدِيمِ",
 meal:"Güneş kendisi için belirlenen bir yörüngede hareket eder. Bu, güçlü ve bilen Allah'ın takdiridir. Ay için de birtakım evreler belirlenmiştir. Sonunda eski bir hurma dalı gibi olur.",
+duzMeal:"Güneş, kendisi için belirlenmiş bir düzende hareket eder. Bu, güçlü ve her şeyi bilen Allah'ın takdiridir. Ay için de evreler belirlenmiştir. Sonunda eski bir hurma dalı gibi ince ve kıvrık hâle gelir.",
 aciklama:"Bu ayetlerde Güneş'in hareketinden ve Ay'ın farklı evrelerinden bahsedilir.",
 astronomi:"Güneş Samanyolu Galaksisi içinde hareket eder. Ay ise Dünya çevresindeki yörüngesinde dolanırken farklı evrelerde görünür."
 },
@@ -351,6 +389,7 @@ no:"5",
 baslik:"Güneş, Ay ve Zaman",
 arapca:"هُوَ الَّذِي جَعَلَ الشَّمْسَ ضِيَاءً وَالْقَمَرَ نُورًا وَقَدَّرَهُ مَنَازِلَ لِتَعْلَمُوا عَدَدَ السِّنِينَ وَالْحِسَابَ",
 meal:"Güneşi ışık kaynağı, Ay'ı aydınlık kılan ve yılların sayısını ve hesabı bilmeniz için Ay'a evreler belirleyen O'dur.",
+duzMeal:"Güneş'i ışık veren, Ay'ı ise aydınlık kılan Allah'tır. Yılların sayısını ve zamanı hesaplayabilmeniz için Ay'a çeşitli evreler belirlemiştir.",
 aciklama:"Ayet, Güneş ve Ay'ın insan hayatındaki önemine, zamanın ölçülmesine katkılarına dikkat çeker.",
 astronomi:"Güneş ışık üretir. Ay ise Güneş'ten aldığı ışığı yansıtır. Ay'ın evreleri ve Dünya'nın Güneş etrafındaki hareketi takvimlerin oluşumunda önemlidir."
 },
@@ -361,6 +400,7 @@ no:"7",
 baslik:"Evrenin Dengesi",
 arapca:"وَالسَّمَاءَ رَفَعَهَا وَوَضَعَ الْمِيزَانَ",
 meal:"Göğü yükseltti ve ölçüyü koydu.",
+duzMeal:"Allah göğü yükseltti ve bir ölçü, denge düzeni koydu.",
 aciklama:"Bu ayette göklerin yaratılması ve ölçü-dengenin önemi vurgulanır.",
 astronomi:"Evrenin işleyişinde fiziksel yasalar ve kütle çekimi gibi etkenler önemlidir. Gök cisimlerinin hareketleri belirli fiziksel kurallarla açıklanır."
 },
@@ -371,6 +411,7 @@ no:"125",
 baslik:"Gönlün Açılması",
 arapca:"فَمَنْ يُرِدِ اللَّهُ أَنْ يَهْدِيَهُ يَشْرَحْ صَدْرَهُ لِلْإِسْلَامِ",
 meal:"Allah kimi doğru yola iletmek isterse onun göğsünü İslam'a açar.",
+duzMeal:"Allah kimi doğru yola ulaştırmak isterse onun kalbini İslam'a açar. Kimi de sapıklıkta bırakırsa göğe yükseliyormuş gibi göğsünü daraltır.",
 aciklama:"Bu ayet doğru yolu bulma ve insanın gönlünün açılması konusundadır.",
 astronomi:"Bu ayet doğrudan astronomi veya gök cisimleri hakkında değildir. Proje listesindeki ayet olduğu için bağlamıyla birlikte gösterilmiştir."
 },
@@ -381,6 +422,7 @@ no:"75-76",
 baslik:"Yıldızların Konumları",
 arapca:"فَلَا أُقْسِمُ بِمَوَاقِعِ النُّجُومِ ۞ وَإِنَّهُ لَقَسَمٌ لَوْ تَعْلَمُونَ عَظِيمٌ",
 meal:"Yıldızların bulunduğu yerlere yemin ederim. Bilirseniz bu gerçekten büyük bir yemindir.",
+duzMeal:"Yıldızların bulunduğu konumlara yemin ederim. Eğer bilseydiniz bunun ne kadar büyük bir yemin olduğunu anlardınız.",
 aciklama:"Ayetlerde yıldızların konumlarına dikkat çekilir.",
 astronomi:"Astronomlar yıldızların konumlarını, uzaklıklarını ve hareketlerini inceler. Yıldızların gökyüzündeki görünür konumları astronominin önemli araştırma konularındandır."
 },
@@ -391,6 +433,7 @@ no:"15-16",
 baslik:"Yıldızlar",
 arapca:"فَلَا أُقْسِمُ بِالْخُنَّسِ ۞ الْجَوَارِ الْكُنَّسِ",
 meal:"Geri çekilen, akıp giden ve gizlenen gök cisimlerine yemin ederim.",
+duzMeal:"Geri çekilen, akıp giden ve gizlenen gök cisimlerine yemin ederim.",
 aciklama:"Bu ayetlerde gökyüzündeki bazı cisimlerin hareketleri ve gizlenmeleri anlatılır.",
 astronomi:"Tefsirlerde bu ifadelerin yıldızlar veya görünür hareketleriyle ilgili farklı yorumları bulunmaktadır. Modern astronomi gök cisimlerinin hareketlerini gözlemler."
 },
@@ -401,6 +444,7 @@ no:"96",
 baslik:"Gece ve Gündüz",
 arapca:"فَالِقُ الْإِصْبَاحِ وَجَعَلَ اللَّيْلَ سَكَنًا وَالشَّمْسَ وَالْقَمَرَ حُسْبَانًا",
 meal:"Sabahı yarıp çıkaran, geceyi dinlenme zamanı yapan, Güneş'i ve Ay'ı bir hesap ölçüsü kılan O'dur.",
+duzMeal:"Sabahı aydınlatan Allah'tır. Geceyi dinlenme zamanı, Güneş'i ve Ay'ı da zamanın hesabını yapabilmeniz için birer ölçü kılmıştır.",
 aciklama:"Ayet gece ve gündüzün oluşumuna, Güneş ve Ay'ın zamanın hesaplanmasındaki yerine değinir.",
 astronomi:"Dünya'nın kendi ekseni etrafında dönmesi gece ve gündüzü oluşturur. Ay ve Güneş'in hareketleri de zaman ölçümünde kullanılır."
 },
@@ -411,6 +455,7 @@ no:"16",
 baslik:"Ay ve Güneş",
 arapca:"وَجَعَلَ الْقَمَرَ فِيهِنَّ نُورًا وَجَعَلَ الشَّمْسَ سِرَاجًا",
 meal:"Ay'ı onların içinde bir nur, Güneş'i ise bir kandil yaptı.",
+duzMeal:"Ay'ı göklerde bir ışık, Güneş'i de aydınlatan bir kandil yaptı.",
 aciklama:"Bu ayette Ay ve Güneş'in farklı özellikleri vurgulanır.",
 astronomi:"Güneş kendi ışığını üretir. Ay ise Güneş ışığını yansıtır. Bu nedenle Ay'ın ışığı ile Güneş'in ışığı farklıdır."
 },
@@ -421,6 +466,7 @@ no:"54",
 baslik:"Göklerin ve Yerin Yaratılması",
 arapca:"إِنَّ رَبَّكُمُ اللَّهُ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ فِي سِتَّةِ أَيَّامٍ",
 meal:"Şüphesiz Rabbiniz, gökleri ve yeri altı günde yaratan Allah'tır.",
+duzMeal:"Rabbiniz, gökleri ve yeri altı günde yaratan Allah'tır. Geceyi gündüzün üzerine örter. Güneş'i, Ay'ı ve yıldızları da emrine boyun eğmiş olarak yaratmıştır.",
 aciklama:"Ayet, göklerin ve yerin yaratılışından söz eder.",
 astronomi:"Modern bilim evrenin geçmişini, gelişimini ve yaşını gözlemlerle inceler. Ayetteki yaratılış anlatımı dinî bir çerçevede değerlendirilmelidir."
 },
@@ -431,6 +477,7 @@ no:"33",
 baslik:"Yörüngedeki Gök Cisimleri",
 arapca:"وَهُوَ الَّذِي خَلَقَ اللَّيْلَ وَالنَّهَارَ وَالشَّمْسَ وَالْقَمَرَ كُلٌّ فِي فَلَكٍ يَسْبَحُونَ",
 meal:"Geceyi, gündüzü, Güneş'i ve Ay'ı yaratan O'dur. Her biri bir yörüngede hareket etmektedir.",
+duzMeal:"Geceyi, gündüzü, Güneş'i ve Ay'ı yaratan Allah'tır. Bunların her biri kendine ait bir yörüngede hareket eder.",
 aciklama:"Bu ayette Güneş ve Ay'ın hareketlerinden bahsedilir.",
 astronomi:"Gezegenler, uydular ve yıldızlar farklı yörüngelerde hareket eder. Örneğin Dünya Güneş'in, Ay ise Dünya'nın çevresinde dolanır."
 },
@@ -441,6 +488,7 @@ no:"4",
 baslik:"İnsanın Konuşması",
 arapca:"عَلَّمَهُ الْبَيَانَ",
 meal:"Ona konuşmayı ve kendini ifade etmeyi öğretti.",
+duzMeal:"Allah insana düşüncelerini anlatmayı ve kendisini ifade etmeyi öğretti.",
 aciklama:"Ayet, insanın kendisini ifade edebilme yeteneğine dikkat çeker.",
 astronomi:"Bu ayet doğrudan astronomiyle ilgili değildir. İnsanların bilgi edinme ve bilgiyi aktarma yeteneği bakımından projede yer almaktadır."
 },
@@ -451,6 +499,7 @@ no:"40",
 baslik:"Gök Cisimlerinin Düzeni",
 arapca:"لَا الشَّمْسُ يَنْبَغِي لَهَا أَنْ تُدْرِكَ الْقَمَرَ وَلَا اللَّيْلُ سَابِقُ النَّهَارِ وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ",
 meal:"Güneş'in Ay'a yetişmesi mümkün değildir. Gece de gündüzü geçemez. Her biri bir yörüngede hareket eder.",
+duzMeal:"Güneş Ay'a yetişemez. Gece gündüzü geçemez. Her biri kendine ait bir yörüngede hareket eder.",
 aciklama:"Ayet, gece ve gündüzün düzeninden ve gök cisimlerinin hareketlerinden bahseder.",
 astronomi:"Dünya'nın dönüşü ve Güneş, Ay gibi gök cisimlerinin hareketleri gece-gündüz döngüsü ve gökyüzündeki görünür konumlarıyla ilişkilidir."
 },
@@ -461,6 +510,7 @@ no:"12",
 baslik:"Güneş, Ay ve Yıldızlar",
 arapca:"وَسَخَّرَ لَكُمُ اللَّيْلَ وَالنَّهَارَ وَالشَّمْسَ وَالْقَمَرَ وَالنُّجُومُ مُسَخَّرَاتٌ بِأَمْرِهِ",
 meal:"Geceyi, gündüzü, Güneş'i, Ay'ı ve yıldızları sizin hizmetinize verdi. Bunların hepsi O'nun emriyle hareket eder.",
+duzMeal:"Allah geceyi, gündüzü, Güneş'i, Ay'ı ve yıldızları insanların yararlanabileceği şekilde yaratmıştır. Bunlar O'nun emriyle hareket eder.",
 aciklama:"Ayet, Güneş, Ay, yıldızlar, gece ve gündüzün insan hayatındaki önemini vurgular.",
 astronomi:"Güneş ve Ay zamanın hesaplanmasında, yıldızlar ise gökyüzünün incelenmesinde önemli rol oynar."
 },
@@ -471,6 +521,7 @@ no:"47",
 baslik:"Göklerin Genişlemesi",
 arapca:"وَالسَّمَاءَ بَنَيْنَاهَا بِأَيْدٍ وَإِنَّا لَمُوسِعُونَ",
 meal:"Göğü kudretimizle biz kurduk ve şüphesiz biz genişletmekteyiz.",
+duzMeal:"Göğü gücümüzle biz kurduk ve onu genişletmekteyiz.",
 aciklama:"Ayet, göğün yaratılması ve genişletilmesi ifadesini içerir.",
 astronomi:"Modern kozmolojide evrenin genişlediği gözlemsel bulgularla desteklenir. Ancak ayetin tefsiri ile modern kozmoloji arasında doğrudan ve kesin bir bilimsel eşitlik kurulmamalıdır."
 }
@@ -530,11 +581,9 @@ kaynakUrl:"https://sunnah.com/ibnmajah/37/91"
 ];
 
 function ayetleriGoster() {
-
     const alan = document.getElementById("ayetListesi");
 
-    ayetler.forEach((ayet,index) => {
-
+    ayetler.forEach(ayet => {
         const kart = document.createElement("div");
         kart.className = "card";
 
@@ -555,11 +604,19 @@ function ayetleriGoster() {
                 <h3>📖 Türkçe Anlamı</h3>
                 <p>${ayet.meal}</p>
 
+                <h3>📗 Düz Meal (Sade Türkçe)</h3>
+                <div class="meal-box">${ayet.duzMeal}</div>
+
                 <h3>🔍 Ayetin Açıklaması</h3>
                 <p>${ayet.aciklama}</p>
 
                 <h3>🔭 Astronomi ile İlişkisi</h3>
                 <div class="info">${ayet.astronomi}</div>
+
+                <p style="font-size:12px;color:#9eacc2;margin-top:20px">
+                    Not: Düz meal bölümü, ayetin anlamını kolaylaştırmak
+                    amacıyla sadeleştirilmiş bir anlatımdır.
+                </p>
             `);
         };
 
@@ -568,11 +625,9 @@ function ayetleriGoster() {
 }
 
 function hadisleriGoster() {
-
     const alan = document.getElementById("hadisListesi");
 
     hadisler.forEach(hadis => {
-
         const kart = document.createElement("div");
         kart.className = "card";
 
@@ -583,7 +638,6 @@ function hadisleriGoster() {
         `;
 
         kart.onclick = () => {
-
             let link = hadis.kaynakUrl
                 ? `<p><a style="color:#e8d49b" href="${hadis.kaynakUrl}" target="_blank" rel="noopener">Kaynak sayfasını incele ↗</a></p>`
                 : "";
@@ -600,6 +654,7 @@ function hadisleriGoster() {
 
                 <h3>📚 Kaynak Notu</h3>
                 <p>${hadis.not}</p>
+
                 ${link}
             `);
         };
@@ -608,15 +663,33 @@ function hadisleriGoster() {
     });
 }
 
+/* ARKA PLAN KAYDIRMA DÜZELTMESİ */
+let oncekiKaydirma = 0;
+
 function icerikAc(icerik) {
+    oncekiKaydirma = window.scrollY;
 
     document.getElementById("modalIcerik").innerHTML = icerik;
-    document.getElementById("modalBg").style.display = "flex";
 
+    document.body.classList.add("modal-open");
+    document.body.style.top = `-${oncekiKaydirma}px`;
+
+    const modalBg = document.getElementById("modalBg");
+    const modalPanel = document.getElementById("modalPanel");
+
+    modalBg.style.display = "flex";
+    modalPanel.scrollTop = 0;
 }
 
 function kapat() {
-    document.getElementById("modalBg").style.display = "none";
+    const modalBg = document.getElementById("modalBg");
+
+    modalBg.style.display = "none";
+
+    document.body.classList.remove("modal-open");
+    document.body.style.top = "";
+
+    window.scrollTo(0, oncekiKaydirma);
 }
 
 function disari(event) {
@@ -626,7 +699,6 @@ function disari(event) {
 }
 
 function bolumAc(id,buton) {
-
     document.getElementById("ayetler").classList.add("hidden");
     document.getElementById("hadisler").classList.add("hidden");
     document.getElementById("hakkinda").classList.add("hidden");
@@ -646,7 +718,9 @@ function bolumAc(id,buton) {
 }
 
 document.addEventListener("keydown",e => {
-    if(e.key === "Escape") kapat();
+    if(e.key === "Escape") {
+        kapat();
+    }
 });
 
 ayetleriGoster();
