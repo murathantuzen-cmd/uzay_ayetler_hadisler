@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kur'an'da Evren ve Gök Cisimleri</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #080f20;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg,#101d3c,#172c55,#080f20);
+    border-bottom: 1px solid #344c77;
+}
+
+header .symbol {
+    font-size: 55px;
+}
+
+header h1 {
+    font-size: clamp(25px,5vw,42px);
+    color: #e8d49b;
+    margin: 15px 0;
+}
+
+header p {
+    color: #bac8e2;
+    line-height: 1.7;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    background: #0c1629ee;
+    backdrop-filter: blur(12px);
+    z-index: 5;
+}
+
+nav button {
+    padding: 12px 24px;
+    border: 1px solid #536c91;
+    border-radius: 25px;
+    background: #172943;
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+
+nav button:hover,
+nav button.active {
+    background: #b49a61;
+    color: #101827;
+    border-color: #b49a61;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px 70px;
+}
+
+.section-title {
+    text-align: center;
+    color: #e8d49b;
+    font-size: 28px;
+    margin: 35px 0;
+}
+
+.description {
+    text-align: center;
+    color: #aabbd5;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: auto auto 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 18px;
+}
+
+.card {
+    background: linear-gradient(145deg,#192b49,#101d33);
+    border: 1px solid #344b6b;
+    border-radius: 17px;
+    padding: 23px;
+    cursor: pointer;
+    transition: .3s;
+    min-height: 145px;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #d3b875;
+    box-shadow: 0 12px 30px #0006;
+}
+
+.card .number {
+    color: #d8bd7e;
+    font-size: 13px;
+}
+
+.card h3 {
+    margin: 12px 0;
+    color: #f2e3bc;
+}
+
+.card p {
+    color: #aabbd5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000c;
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+.modal {
+    background: linear-gradient(145deg,#1b2d49,#101a2d);
+    border: 1px solid #8e784e;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px;
+    position: relative;
+    animation: appear .25s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.92) translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.close {
+    position: sticky;
+    float: right;
+    top: 0;
+    background: #344968;
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal h2 {
+    color: #e8d49b;
+    margin-top: 15px;
+}
+
+.modal h3 {
+    color: #d7bb7c;
+    margin-top: 25px;
+}
+
+.modal p {
+    color: #d2dced;
+    line-height: 1.85;
+}
+
+.arabic {
+    direction: rtl;
+    text-align: center;
+    font-size: 27px;
+    line-height: 2.2;
+    color: #f1dfae;
+    padding: 20px 5px;
+}
+
+.info {
+    background: #263b59;
+    border-left: 3px solid #c8a765;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+    color: #d2dced;
+    line-height: 1.8;
+}
+
+.tag {
+    display: inline-block;
+    background: #394e6c;
+    color: #e9d6a7;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #344b6b;
+    color: #8395b0;
+    font-size: 13px;
+}
+
+.hidden {
+    display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="symbol">🌌</div>
+    <h1>Kur'an'da Evren ve Gök Cisimleri</h1>
+    <p>Ayetlerden Astronomiye Dijital Bir Keşif Atlası</p>
+    <p>Evreni keşfet, ayetleri incele, bilimin ışığında düşün.</p>
+</header>
+
+<nav>
+    <button class="active" onclick="bolumAc('ayetler',this)">📖 Ayetler</button>
+    <button onclick="bolumAc('hadisler',this)">☪ Hadisler</button>
+    <button onclick="bolumAc('hakkinda',this)">🔭 Proje Hakkında</button>
+</nav>
+
+<main>
+
+<section id="ayetler">
+
+    <h2 class="section-title">📖 Kur'an-ı Kerim'de Evren</h2>
+
+    <p class="description">
+        Aşağıdaki ayetlere tıklayarak Arapça metinlerini,
+        anlamlarını ve astronomiyle ilişkilerini inceleyebilirsin.
+    </p>
+
+    <div class="grid" id="ayetListesi"></div>
+
+</section>
+
+<section id="hadisler" class="hidden">
+
+    <h2 class="section-title">☪ Hadislerde Gökler ve Evren</h2>
+
+    <p class="description">
+        Hadis kaynaklarını ve konularını inceleyebilirsin.
+        Kaynak bilgisi doğrulanmamış metinler özellikle belirtilmiştir.
+    </p>
+
+    <div class="grid" id="hadisListesi"></div>
+
+</section>
+
+<section id="hakkinda" class="hidden">
+
+    <h2 class="section-title">🔭 Proje Hakkında</h2>
+
+    <div class="info">
+        <h3>Projenin Amacı</h3>
+        Bu projenin amacı, Kur'an-ı Kerim'de evrenin oluşumu,
+        Güneş ve Ay'ın hareketleri, yıldızlar ve gök cisimlerinin
+        düzenleriyle ilgili ayetleri incelemek ve bunları günümüz
+        astronomi bilgileriyle karşılaştırmaktır.
+    </div>
+
+    <div class="info">
+        <h3>Projenin Hedefi</h3>
+        Ortaokul öğrencilerinin kullanabileceği, çevrimdışı
+        çalışabilen görsel ve etkileşimli bir astronomi atlası
+        oluşturmaktır.
+    </div>
+
+    <div class="info">
+        <h3>Önemli Bilgi</h3>
+        Kur'an ayetlerinin dinî yorumları ile modern astronominin
+        bilimsel açıklamaları farklı bilgi alanlarıdır.
+        Bu atlas ikisini birbirine karıştırmadan ele alır.
+    </div>
+
+</section>
+
+</main>
+
+<div class="modal-bg" id="modalBg" onclick="disari(event)">
+    <div class="modal">
+        <button class="close" onclick="kapat()">×</button>
+        <div id="modalIcerik"></div>
+    </div>
+</div>
+
+<footer>
+    Kur'an'da Evren ve Gök Cisimleri | Dijital Keşif Atlası
+</footer>
+
+<script>
+
+const ayetler = [
+
+{
+sure:"Fussilet Suresi",
+no:"11",
+baslik:"Evrenin Oluşumu",
+arapca:"ثُمَّ اسْتَوَىٰ إِلَى السَّمَاءِ وَهِيَ دُخَانٌ فَقَالَ لَهَا وَلِلْأَرْضِ ائْتِيَا طَوْعًا أَوْ كَرْهًا قَالَتَا أَتَيْنَا طَائِعِينَ",
+meal:"Sonra duman hâlinde olan göğe yöneldi. Ona ve yeryüzüne, isteyerek veya istemeyerek gelin, dedi. İkisi de isteyerek geldik, dediler.",
+aciklama:"Bu ayette göğün duman hâlinde oluşundan söz edilir. Ayet, evrenin yaratılışına ilişkin dinî bir anlatım içerir.",
+astronomi:"Modern astronomide yıldızların ve galaksilerin oluşumunda gaz ve toz bulutları önemli rol oynar. Ancak ayetteki anlatımı doğrudan modern kozmoloji teorisiyle eşitlemek doğru değildir."
+},
+
+{
+sure:"Yasin Suresi",
+no:"38-39",
+baslik:"Güneş ve Ay'ın Hareketleri",
+arapca:"وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَهَا ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ ۞ وَالْقَمَرَ قَدَّرْنَاهُ مَنَازِلَ حَتَّىٰ عَادَ كَالْعُرْجُونِ الْقَدِيمِ",
+meal:"Güneş kendisi için belirlenen bir yörüngede hareket eder. Bu, güçlü ve bilen Allah'ın takdiridir. Ay için de birtakım evreler belirlenmiştir. Sonunda eski bir hurma dalı gibi olur.",
+aciklama:"Bu ayetlerde Güneş'in hareketinden ve Ay'ın farklı evrelerinden bahsedilir.",
+astronomi:"Güneş Samanyolu Galaksisi içinde hareket eder. Ay ise Dünya çevresindeki yörüngesinde dolanırken farklı evrelerde görünür."
+},
+
+{
+sure:"Yunus Suresi",
+no:"5",
+baslik:"Güneş, Ay ve Zaman",
+arapca:"هُوَ الَّذِي جَعَلَ الشَّمْسَ ضِيَاءً وَالْقَمَرَ نُورًا وَقَدَّرَهُ مَنَازِلَ لِتَعْلَمُوا عَدَدَ السِّنِينَ وَالْحِسَابَ",
+meal:"Güneşi ışık kaynağı, Ay'ı aydınlık kılan ve yılların sayısını ve hesabı bilmeniz için Ay'a evreler belirleyen O'dur.",
+aciklama:"Ayet, Güneş ve Ay'ın insan hayatındaki önemine, zamanın ölçülmesine katkılarına dikkat çeker.",
+astronomi:"Güneş ışık üretir. Ay ise Güneş'ten aldığı ışığı yansıtır. Ay'ın evreleri ve Dünya'nın Güneş etrafındaki hareketi takvimlerin oluşumunda önemlidir."
+},
+
+{
+sure:"Rahman Suresi",
+no:"7",
+baslik:"Evrenin Dengesi",
+arapca:"وَالسَّمَاءَ رَفَعَهَا وَوَضَعَ الْمِيزَانَ",
+meal:"Göğü yükseltti ve ölçüyü koydu.",
+aciklama:"Bu ayette göklerin yaratılması ve ölçü-dengenin önemi vurgulanır.",
+astronomi:"Evrenin işleyişinde fiziksel yasalar ve kütle çekimi gibi etkenler önemlidir. Gök cisimlerinin hareketleri belirli fiziksel kurallarla açıklanır."
+},
+
+{
+sure:"En'am Suresi",
+no:"125",
+baslik:"Gönlün Açılması",
+arapca:"فَمَنْ يُرِدِ اللَّهُ أَنْ يَهْدِيَهُ يَشْرَحْ صَدْرَهُ لِلْإِسْلَامِ",
+meal:"Allah kimi doğru yola iletmek isterse onun göğsünü İslam'a açar.",
+aciklama:"Bu ayet doğru yolu bulma ve insanın gönlünün açılması konusundadır.",
+astronomi:"Bu ayet doğrudan astronomi veya gök cisimleri hakkında değildir. Proje listesindeki ayet olduğu için bağlamıyla birlikte gösterilmiştir."
+},
+
+{
+sure:"Vakıa Suresi",
+no:"75-76",
+baslik:"Yıldızların Konumları",
+arapca:"فَلَا أُقْسِمُ بِمَوَاقِعِ النُّجُومِ ۞ وَإِنَّهُ لَقَسَمٌ لَوْ تَعْلَمُونَ عَظِيمٌ",
+meal:"Yıldızların bulunduğu yerlere yemin ederim. Bilirseniz bu gerçekten büyük bir yemindir.",
+aciklama:"Ayetlerde yıldızların konumlarına dikkat çekilir.",
+astronomi:"Astronomlar yıldızların konumlarını, uzaklıklarını ve hareketlerini inceler. Yıldızların gökyüzündeki görünür konumları astronominin önemli araştırma konularındandır."
+},
+
+{
+sure:"Tekvir Suresi",
+no:"15-16",
+baslik:"Yıldızlar",
+arapca:"فَلَا أُقْسِمُ بِالْخُنَّسِ ۞ الْجَوَارِ الْكُنَّسِ",
+meal:"Geri çekilen, akıp giden ve gizlenen gök cisimlerine yemin ederim.",
+aciklama:"Bu ayetlerde gökyüzündeki bazı cisimlerin hareketleri ve gizlenmeleri anlatılır.",
+astronomi:"Tefsirlerde bu ifadelerin yıldızlar veya görünür hareketleriyle ilgili farklı yorumları bulunmaktadır. Modern astronomi gök cisimlerinin hareketlerini gözlemler."
+},
+
+{
+sure:"En'am Suresi",
+no:"96",
+baslik:"Gece ve Gündüz",
+arapca:"فَالِقُ الْإِصْبَاحِ وَجَعَلَ اللَّيْلَ سَكَنًا وَالشَّمْسَ وَالْقَمَرَ حُسْبَانًا",
+meal:"Sabahı yarıp çıkaran, geceyi dinlenme zamanı yapan, Güneş'i ve Ay'ı bir hesap ölçüsü kılan O'dur.",
+aciklama:"Ayet gece ve gündüzün oluşumuna, Güneş ve Ay'ın zamanın hesaplanmasındaki yerine değinir.",
+astronomi:"Dünya'nın kendi ekseni etrafında dönmesi gece ve gündüzü oluşturur. Ay ve Güneş'in hareketleri de zaman ölçümünde kullanılır."
+},
+
+{
+sure:"Nuh Suresi",
+no:"16",
+baslik:"Ay ve Güneş",
+arapca:"وَجَعَلَ الْقَمَرَ فِيهِنَّ نُورًا وَجَعَلَ الشَّمْسَ سِرَاجًا",
+meal:"Ay'ı onların içinde bir nur, Güneş'i ise bir kandil yaptı.",
+aciklama:"Bu ayette Ay ve Güneş'in farklı özellikleri vurgulanır.",
+astronomi:"Güneş kendi ışığını üretir. Ay ise Güneş ışığını yansıtır. Bu nedenle Ay'ın ışığı ile Güneş'in ışığı farklıdır."
+},
+
+{
+sure:"A'raf Suresi",
+no:"54",
+baslik:"Göklerin ve Yerin Yaratılması",
+arapca:"إِنَّ رَبَّكُمُ اللَّهُ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ فِي سِتَّةِ أَيَّامٍ",
+meal:"Şüphesiz Rabbiniz, gökleri ve yeri altı günde yaratan Allah'tır.",
+aciklama:"Ayet, göklerin ve yerin yaratılışından söz eder.",
+astronomi:"Modern bilim evrenin geçmişini, gelişimini ve yaşını gözlemlerle inceler. Ayetteki yaratılış anlatımı dinî bir çerçevede değerlendirilmelidir."
+},
+
+{
+sure:"Enbiya Suresi",
+no:"33",
+baslik:"Yörüngedeki Gök Cisimleri",
+arapca:"وَهُوَ الَّذِي خَلَقَ اللَّيْلَ وَالنَّهَارَ وَالشَّمْسَ وَالْقَمَرَ كُلٌّ فِي فَلَكٍ يَسْبَحُونَ",
+meal:"Geceyi, gündüzü, Güneş'i ve Ay'ı yaratan O'dur. Her biri bir yörüngede hareket etmektedir.",
+aciklama:"Bu ayette Güneş ve Ay'ın hareketlerinden bahsedilir.",
+astronomi:"Gezegenler, uydular ve yıldızlar farklı yörüngelerde hareket eder. Örneğin Dünya Güneş'in, Ay ise Dünya'nın çevresinde dolanır."
+},
+
+{
+sure:"Rahman Suresi",
+no:"4",
+baslik:"İnsanın Konuşması",
+arapca:"عَلَّمَهُ الْبَيَانَ",
+meal:"Ona konuşmayı ve kendini ifade etmeyi öğretti.",
+aciklama:"Ayet, insanın kendisini ifade edebilme yeteneğine dikkat çeker.",
+astronomi:"Bu ayet doğrudan astronomiyle ilgili değildir. İnsanların bilgi edinme ve bilgiyi aktarma yeteneği bakımından projede yer almaktadır."
+},
+
+{
+sure:"Yasin Suresi",
+no:"40",
+baslik:"Gök Cisimlerinin Düzeni",
+arapca:"لَا الشَّمْسُ يَنْبَغِي لَهَا أَنْ تُدْرِكَ الْقَمَرَ وَلَا اللَّيْلُ سَابِقُ النَّهَارِ وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ",
+meal:"Güneş'in Ay'a yetişmesi mümkün değildir. Gece de gündüzü geçemez. Her biri bir yörüngede hareket eder.",
+aciklama:"Ayet, gece ve gündüzün düzeninden ve gök cisimlerinin hareketlerinden bahseder.",
+astronomi:"Dünya'nın dönüşü ve Güneş, Ay gibi gök cisimlerinin hareketleri gece-gündüz döngüsü ve gökyüzündeki görünür konumlarıyla ilişkilidir."
+},
+
+{
+sure:"Nahl Suresi",
+no:"12",
+baslik:"Güneş, Ay ve Yıldızlar",
+arapca:"وَسَخَّرَ لَكُمُ اللَّيْلَ وَالنَّهَارَ وَالشَّمْسَ وَالْقَمَرَ وَالنُّجُومُ مُسَخَّرَاتٌ بِأَمْرِهِ",
+meal:"Geceyi, gündüzü, Güneş'i, Ay'ı ve yıldızları sizin hizmetinize verdi. Bunların hepsi O'nun emriyle hareket eder.",
+aciklama:"Ayet, Güneş, Ay, yıldızlar, gece ve gündüzün insan hayatındaki önemini vurgular.",
+astronomi:"Güneş ve Ay zamanın hesaplanmasında, yıldızlar ise gökyüzünün incelenmesinde önemli rol oynar."
+},
+
+{
+sure:"Zariyat Suresi",
+no:"47",
+baslik:"Göklerin Genişlemesi",
+arapca:"وَالسَّمَاءَ بَنَيْنَاهَا بِأَيْدٍ وَإِنَّا لَمُوسِعُونَ",
+meal:"Göğü kudretimizle biz kurduk ve şüphesiz biz genişletmekteyiz.",
+aciklama:"Ayet, göğün yaratılması ve genişletilmesi ifadesini içerir.",
+astronomi:"Modern kozmolojide evrenin genişlediği gözlemsel bulgularla desteklenir. Ancak ayetin tefsiri ile modern kozmoloji arasında doğrudan ve kesin bir bilimsel eşitlik kurulmamalıdır."
+}
+
+];
+
+const hadisler = [
+
+{
+kaynak:"Sahih-i Buhari",
+bolum:"Teheccüd 1",
+baslik:"Göklerin ve Yerin Rabbi",
+metin:"Hz. Peygamber'in gece namazında yaptığı duada Allah'ın göklerin ve yerin Rabbi ve aydınlatıcısı olduğunu ifade ettiği aktarılır.",
+aciklama:"Bu rivayet, göklerin ve yerin Allah'ın yaratması ve hükümranlığı altında olduğunu anlatan bir dua içeriğine sahiptir.",
+not:"Sahih al-Bukhari 1120, Tahajjud bölümünün 1. hadisiyle eşleşir.",
+kaynakUrl:"https://sunnah.com/bukhari/19/1"
+},
+
+{
+kaynak:"Sahih-i Buhari",
+bolum:"Küsuf 1",
+baslik:"Güneş ve Ay Tutulması",
+metin:"Hz. Peygamber, Güneş ve Ay tutulmalarının bir insanın doğumu veya ölümü nedeniyle gerçekleşmediğini, bunların Allah'ın işaretlerinden olduğunu bildirmiştir.",
+aciklama:"Hadis, tutulmaların insanlarla ilgili olaylara bağlanmaması gerektiğini öğretir. Güneş ve Ay tutulmaları astronomide açıklanabilen doğal olaylardır.",
+not:"Sahih al-Bukhari 1040 ve devamındaki Küsuf bölümü rivayetleri.",
+kaynakUrl:"https://sunnah.com/bukhari/16"
+},
+
+{
+kaynak:"Sahih-i Müslim",
+bolum:"Fezailü's-Sahabe 207",
+baslik:"Kaynak Kontrolü Gerekiyor",
+metin:"Proje dosyasında bu hadis kaynağı belirtilmiştir.",
+aciklama:"Hadisin tam metni ve numarası, kullanılan baskı veya numaralandırma sistemiyle eşleştirilmeden aktarılmamıştır. Bu nedenle burada doğrulanmamış bir söz Hz. Peygamber'e atfedilmemiştir.",
+not:"Kaynak künyesinin proje danışmanıyla kontrol edilmesi önerilir."
+},
+
+{
+kaynak:"Tirmizi",
+bolum:"Zühd 9",
+baslik:"Kaynak Kontrolü Gerekiyor",
+metin:"Proje dosyasında bu hadis kaynağı belirtilmiştir.",
+aciklama:"Zühd bölümü genel olarak dünya hayatına bakış ve ahlak konularını içerir. Ancak verilen künyenin hangi hadis metnine karşılık geldiği doğrulanmadan metin eklenmemiştir.",
+not:"Hadis numarası ve tam kaynak bilgisi doğrulanmalıdır."
+},
+
+{
+kaynak:"İbn Mace",
+bolum:"Zühd 19",
+baslik:"Kaynak Kontrolü Gerekiyor",
+metin:"Proje dosyasında bu hadis kaynağı belirtilmiştir.",
+aciklama:"Sunan İbn Mace'nin güncel numaralandırmasında Zühd 19, hüzün ve ağlama konusundaki rivayetlerin bulunduğu bölümdür. Bu nedenle astronomiyle ilişkili bir hadis olduğu varsayılmamalıdır.",
+not:"Sunan İbn Mace 4190, Zühd 19. Bölüm başlığının doğrulanması için kaynak.",
+kaynakUrl:"https://sunnah.com/ibnmajah/37/91"
+}
+
+];
+
+function ayetleriGoster() {
+
+    const alan = document.getElementById("ayetListesi");
+
+    ayetler.forEach((ayet,index) => {
+
+        const kart = document.createElement("div");
+        kart.className = "card";
+
+        kart.innerHTML = `
+            <span class="number">${ayet.sure} • ${ayet.no}. Ayet</span>
+            <h3>✨ ${ayet.baslik}</h3>
+            <p>Detayları incelemek için tıkla.</p>
+        `;
+
+        kart.onclick = () => {
+            icerikAc(`
+                <span class="tag">${ayet.sure} • ${ayet.no}. Ayet</span>
+                <h2>${ayet.baslik}</h2>
+
+                <h3>📜 Arapça Metin</h3>
+                <div class="arabic">${ayet.arapca}</div>
+
+                <h3>📖 Türkçe Anlamı</h3>
+                <p>${ayet.meal}</p>
+
+                <h3>🔍 Ayetin Açıklaması</h3>
+                <p>${ayet.aciklama}</p>
+
+                <h3>🔭 Astronomi ile İlişkisi</h3>
+                <div class="info">${ayet.astronomi}</div>
+            `);
+        };
+
+        alan.appendChild(kart);
+    });
+}
+
+function hadisleriGoster() {
+
+    const alan = document.getElementById("hadisListesi");
+
+    hadisler.forEach(hadis => {
+
+        const kart = document.createElement("div");
+        kart.className = "card";
+
+        kart.innerHTML = `
+            <span class="number">${hadis.kaynak} • ${hadis.bolum}</span>
+            <h3>☪ ${hadis.baslik}</h3>
+            <p>Hadisi incelemek için tıkla.</p>
+        `;
+
+        kart.onclick = () => {
+
+            let link = hadis.kaynakUrl
+                ? `<p><a style="color:#e8d49b" href="${hadis.kaynakUrl}" target="_blank" rel="noopener">Kaynak sayfasını incele ↗</a></p>`
+                : "";
+
+            icerikAc(`
+                <span class="tag">${hadis.kaynak} • ${hadis.bolum}</span>
+                <h2>${hadis.baslik}</h2>
+
+                <h3>📜 Hadis Bilgisi</h3>
+                <p>${hadis.metin}</p>
+
+                <h3>🔍 Açıklama</h3>
+                <div class="info">${hadis.aciklama}</div>
+
+                <h3>📚 Kaynak Notu</h3>
+                <p>${hadis.not}</p>
+                ${link}
+            `);
+        };
+
+        alan.appendChild(kart);
+    });
+}
+
+function icerikAc(icerik) {
+
+    document.getElementById("modalIcerik").innerHTML = icerik;
+    document.getElementById("modalBg").style.display = "flex";
+
+}
+
+function kapat() {
+    document.getElementById("modalBg").style.display = "none";
+}
+
+function disari(event) {
+    if(event.target.id === "modalBg") {
+        kapat();
+    }
+}
+
+function bolumAc(id,buton) {
+
+    document.getElementById("ayetler").classList.add("hidden");
+    document.getElementById("hadisler").classList.add("hidden");
+    document.getElementById("hakkinda").classList.add("hidden");
+
+    document.getElementById(id).classList.remove("hidden");
+
+    document.querySelectorAll("nav button").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    buton.classList.add("active");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+document.addEventListener("keydown",e => {
+    if(e.key === "Escape") kapat();
+});
+
+ayetleriGoster();
+hadisleriGoster();
+
+</script>
+
+</body>
+</html>
