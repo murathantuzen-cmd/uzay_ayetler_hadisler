@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -208,13 +209,57 @@ main {
     line-height: 1.85;
 }
 
+/* ARAPÇA METİN */
 .arabic {
     direction: rtl;
     text-align: center;
-    font-size: 27px;
+    font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif;
+    font-size: 29px;
     line-height: 2.2;
     color: #f1dfae;
     padding: 20px 5px;
+    unicode-bidi: isolate;
+}
+
+/* TEK SES TUŞU */
+.arabic-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.arabic-title-row h3 {
+    margin: 0;
+}
+
+.audio-play-button {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d9bf83;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #d8bd7e, #aa8d52);
+    color: #101827;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #0004;
+    transition: transform .2s, background .2s, box-shadow .2s;
+}
+
+.audio-play-button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(145deg, #f1dfae, #c8a765);
+    box-shadow: 0 6px 16px #0006;
+}
+
+.audio-play-button:focus-visible {
+    outline: 2px solid #f1dfae;
+    outline-offset: 3px;
 }
 
 .info {
@@ -269,7 +314,7 @@ footer {
     }
 
     .arabic {
-        font-size: 23px;
+        font-size: 24px;
     }
 }
 </style>
@@ -365,6 +410,7 @@ const ayetler = [
 sure:"Fussilet Suresi",
 no:"11",
 baslik:"Evrenin Oluşumu",
+ses:[[41,11]],
 arapca:"ثُمَّ اسْتَوَىٰ إِلَى السَّمَاءِ وَهِيَ دُخَانٌ فَقَالَ لَهَا وَلِلْأَرْضِ ائْتِيَا طَوْعًا أَوْ كَرْهًا قَالَتَا أَتَيْنَا طَائِعِينَ",
 meal:"Sonra duman hâlinde olan göğe yöneldi. Ona ve yeryüzüne, isteyerek veya istemeyerek gelin, dedi. İkisi de isteyerek geldik, dediler.",
 duzMeal:"Allah daha sonra duman hâlindeki göğe yöneldi. Göğe ve yeryüzüne, 'İsteyerek veya istemeyerek gelin.' dedi. Onlar da 'İsteyerek geldik.' diye karşılık verdiler.",
@@ -376,6 +422,7 @@ astronomi:"Modern astronomide yıldızların ve galaksilerin oluşumunda gaz ve 
 sure:"Yasin Suresi",
 no:"38-39",
 baslik:"Güneş ve Ay'ın Hareketleri",
+ses:[[36,38],[36,39]],
 arapca:"وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَهَا ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ ۞ وَالْقَمَرَ قَدَّرْنَاهُ مَنَازِلَ حَتَّىٰ عَادَ كَالْعُرْجُونِ الْقَدِيمِ",
 meal:"Güneş kendisi için belirlenen bir yörüngede hareket eder. Bu, güçlü ve bilen Allah'ın takdiridir. Ay için de birtakım evreler belirlenmiştir. Sonunda eski bir hurma dalı gibi olur.",
 duzMeal:"Güneş, kendisi için belirlenmiş bir düzende hareket eder. Bu, güçlü ve her şeyi bilen Allah'ın takdiridir. Ay için de evreler belirlenmiştir. Sonunda eski bir hurma dalı gibi ince ve kıvrık hâle gelir.",
@@ -387,6 +434,7 @@ astronomi:"Güneş Samanyolu Galaksisi içinde hareket eder. Ay ise Dünya çevr
 sure:"Yunus Suresi",
 no:"5",
 baslik:"Güneş, Ay ve Zaman",
+ses:[[10,5]],
 arapca:"هُوَ الَّذِي جَعَلَ الشَّمْسَ ضِيَاءً وَالْقَمَرَ نُورًا وَقَدَّرَهُ مَنَازِلَ لِتَعْلَمُوا عَدَدَ السِّنِينَ وَالْحِسَابَ",
 meal:"Güneşi ışık kaynağı, Ay'ı aydınlık kılan ve yılların sayısını ve hesabı bilmeniz için Ay'a evreler belirleyen O'dur.",
 duzMeal:"Güneş'i ışık veren, Ay'ı ise aydınlık kılan Allah'tır. Yılların sayısını ve zamanı hesaplayabilmeniz için Ay'a çeşitli evreler belirlemiştir.",
@@ -398,6 +446,7 @@ astronomi:"Güneş ışık üretir. Ay ise Güneş'ten aldığı ışığı yans
 sure:"Rahman Suresi",
 no:"7",
 baslik:"Evrenin Dengesi",
+ses:[[55,7]],
 arapca:"وَالسَّمَاءَ رَفَعَهَا وَوَضَعَ الْمِيزَانَ",
 meal:"Göğü yükseltti ve ölçüyü koydu.",
 duzMeal:"Allah göğü yükseltti ve bir ölçü, denge düzeni koydu.",
@@ -409,7 +458,8 @@ astronomi:"Evrenin işleyişinde fiziksel yasalar ve kütle çekimi gibi etkenle
 sure:"En'am Suresi",
 no:"125",
 baslik:"Gönlün Açılması",
-arapca:"فَمَنْ يُرِدِ اللَّهُ أَنْ يَهْدِيَهُ يَشْرَحْ صَدْرَهُ لِلْإِسْلَامِ",
+ses:[[6,125]],
+arapca:"فَمَنْ يُرِدِ اللَّهُ أَنْ يَهْدِيَهُ يَشْرَحْ صَدْرَهُ لِلْإِسْلَامِ وَمَنْ يُرِدْ أَنْ يُضِلَّهُ يَجْعَلْ صَدْرَهُ ضَيِّقًا حَرَجًا كَأَنَّمَا يَصَّعَّدُ فِي السَّمَاءِ",
 meal:"Allah kimi doğru yola iletmek isterse onun göğsünü İslam'a açar.",
 duzMeal:"Allah kimi doğru yola ulaştırmak isterse onun kalbini İslam'a açar. Kimi de sapıklıkta bırakırsa göğe yükseliyormuş gibi göğsünü daraltır.",
 aciklama:"Bu ayet doğru yolu bulma ve insanın gönlünün açılması konusundadır.",
@@ -420,6 +470,7 @@ astronomi:"Bu ayet doğrudan astronomi veya gök cisimleri hakkında değildir. 
 sure:"Vakıa Suresi",
 no:"75-76",
 baslik:"Yıldızların Konumları",
+ses:[[56,75],[56,76]],
 arapca:"فَلَا أُقْسِمُ بِمَوَاقِعِ النُّجُومِ ۞ وَإِنَّهُ لَقَسَمٌ لَوْ تَعْلَمُونَ عَظِيمٌ",
 meal:"Yıldızların bulunduğu yerlere yemin ederim. Bilirseniz bu gerçekten büyük bir yemindir.",
 duzMeal:"Yıldızların bulunduğu konumlara yemin ederim. Eğer bilseydiniz bunun ne kadar büyük bir yemin olduğunu anlardınız.",
@@ -431,6 +482,7 @@ astronomi:"Astronomlar yıldızların konumlarını, uzaklıklarını ve hareket
 sure:"Tekvir Suresi",
 no:"15-16",
 baslik:"Yıldızlar",
+ses:[[81,15],[81,16]],
 arapca:"فَلَا أُقْسِمُ بِالْخُنَّسِ ۞ الْجَوَارِ الْكُنَّسِ",
 meal:"Geri çekilen, akıp giden ve gizlenen gök cisimlerine yemin ederim.",
 duzMeal:"Geri çekilen, akıp giden ve gizlenen gök cisimlerine yemin ederim.",
@@ -442,6 +494,7 @@ astronomi:"Tefsirlerde bu ifadelerin yıldızlar veya görünür hareketleriyle 
 sure:"En'am Suresi",
 no:"96",
 baslik:"Gece ve Gündüz",
+ses:[[6,96]],
 arapca:"فَالِقُ الْإِصْبَاحِ وَجَعَلَ اللَّيْلَ سَكَنًا وَالشَّمْسَ وَالْقَمَرَ حُسْبَانًا",
 meal:"Sabahı yarıp çıkaran, geceyi dinlenme zamanı yapan, Güneş'i ve Ay'ı bir hesap ölçüsü kılan O'dur.",
 duzMeal:"Sabahı aydınlatan Allah'tır. Geceyi dinlenme zamanı, Güneş'i ve Ay'ı da zamanın hesabını yapabilmeniz için birer ölçü kılmıştır.",
@@ -453,6 +506,7 @@ astronomi:"Dünya'nın kendi ekseni etrafında dönmesi gece ve gündüzü oluş
 sure:"Nuh Suresi",
 no:"16",
 baslik:"Ay ve Güneş",
+ses:[[71,16]],
 arapca:"وَجَعَلَ الْقَمَرَ فِيهِنَّ نُورًا وَجَعَلَ الشَّمْسَ سِرَاجًا",
 meal:"Ay'ı onların içinde bir nur, Güneş'i ise bir kandil yaptı.",
 duzMeal:"Ay'ı göklerde bir ışık, Güneş'i de aydınlatan bir kandil yaptı.",
@@ -464,6 +518,7 @@ astronomi:"Güneş kendi ışığını üretir. Ay ise Güneş ışığını yan
 sure:"A'raf Suresi",
 no:"54",
 baslik:"Göklerin ve Yerin Yaratılması",
+ses:[[7,54]],
 arapca:"إِنَّ رَبَّكُمُ اللَّهُ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ فِي سِتَّةِ أَيَّامٍ",
 meal:"Şüphesiz Rabbiniz, gökleri ve yeri altı günde yaratan Allah'tır.",
 duzMeal:"Rabbiniz, gökleri ve yeri altı günde yaratan Allah'tır. Geceyi gündüzün üzerine örter. Güneş'i, Ay'ı ve yıldızları da emrine boyun eğmiş olarak yaratmıştır.",
@@ -475,6 +530,7 @@ astronomi:"Modern bilim evrenin geçmişini, gelişimini ve yaşını gözlemler
 sure:"Enbiya Suresi",
 no:"33",
 baslik:"Yörüngedeki Gök Cisimleri",
+ses:[[21,33]],
 arapca:"وَهُوَ الَّذِي خَلَقَ اللَّيْلَ وَالنَّهَارَ وَالشَّمْسَ وَالْقَمَرَ كُلٌّ فِي فَلَكٍ يَسْبَحُونَ",
 meal:"Geceyi, gündüzü, Güneş'i ve Ay'ı yaratan O'dur. Her biri bir yörüngede hareket etmektedir.",
 duzMeal:"Geceyi, gündüzü, Güneş'i ve Ay'ı yaratan Allah'tır. Bunların her biri kendine ait bir yörüngede hareket eder.",
@@ -486,6 +542,7 @@ astronomi:"Gezegenler, uydular ve yıldızlar farklı yörüngelerde hareket ede
 sure:"Rahman Suresi",
 no:"4",
 baslik:"İnsanın Konuşması",
+ses:[[55,4]],
 arapca:"عَلَّمَهُ الْبَيَانَ",
 meal:"Ona konuşmayı ve kendini ifade etmeyi öğretti.",
 duzMeal:"Allah insana düşüncelerini anlatmayı ve kendisini ifade etmeyi öğretti.",
@@ -497,6 +554,7 @@ astronomi:"Bu ayet doğrudan astronomiyle ilgili değildir. İnsanların bilgi e
 sure:"Yasin Suresi",
 no:"40",
 baslik:"Gök Cisimlerinin Düzeni",
+ses:[[36,40]],
 arapca:"لَا الشَّمْسُ يَنْبَغِي لَهَا أَنْ تُدْرِكَ الْقَمَرَ وَلَا اللَّيْلُ سَابِقُ النَّهَارِ وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ",
 meal:"Güneş'in Ay'a yetişmesi mümkün değildir. Gece de gündüzü geçemez. Her biri bir yörüngede hareket eder.",
 duzMeal:"Güneş Ay'a yetişemez. Gece gündüzü geçemez. Her biri kendine ait bir yörüngede hareket eder.",
@@ -508,6 +566,7 @@ astronomi:"Dünya'nın dönüşü ve Güneş, Ay gibi gök cisimlerinin hareketl
 sure:"Nahl Suresi",
 no:"12",
 baslik:"Güneş, Ay ve Yıldızlar",
+ses:[[16,12]],
 arapca:"وَسَخَّرَ لَكُمُ اللَّيْلَ وَالنَّهَارَ وَالشَّمْسَ وَالْقَمَرَ وَالنُّجُومُ مُسَخَّرَاتٌ بِأَمْرِهِ",
 meal:"Geceyi, gündüzü, Güneş'i, Ay'ı ve yıldızları sizin hizmetinize verdi. Bunların hepsi O'nun emriyle hareket eder.",
 duzMeal:"Allah geceyi, gündüzü, Güneş'i, Ay'ı ve yıldızları insanların yararlanabileceği şekilde yaratmıştır. Bunlar O'nun emriyle hareket eder.",
@@ -519,6 +578,7 @@ astronomi:"Güneş ve Ay zamanın hesaplanmasında, yıldızlar ise gökyüzün�
 sure:"Zariyat Suresi",
 no:"47",
 baslik:"Göklerin Genişlemesi",
+ses:[[51,47]],
 arapca:"وَالسَّمَاءَ بَنَيْنَاهَا بِأَيْدٍ وَإِنَّا لَمُوسِعُونَ",
 meal:"Göğü kudretimizle biz kurduk ve şüphesiz biz genişletmekteyiz.",
 duzMeal:"Göğü gücümüzle biz kurduk ve onu genişletmekteyiz.",
@@ -531,54 +591,168 @@ astronomi:"Modern kozmolojide evrenin genişlediği gözlemsel bulgularla destek
 const hadisler = [
 
 {
-kaynak:"Sahih-i Buhari",
-bolum:"Teheccüd 1",
-baslik:"Göklerin ve Yerin Rabbi",
-metin:"Hz. Peygamber'in gece namazında yaptığı duada Allah'ın göklerin ve yerin Rabbi ve aydınlatıcısı olduğunu ifade ettiği aktarılır.",
-aciklama:"Bu rivayet, göklerin ve yerin Allah'ın yaratması ve hükümranlığı altında olduğunu anlatan bir dua içeriğine sahiptir.",
-not:"Sahih al-Bukhari 1120, Tahajjud bölümünün 1. hadisiyle eşleşir.",
-kaynakUrl:"https://sunnah.com/bukhari/19/1"
+    kaynak:"Sahih-i Buhârî",
+    bolum:"Teheccüd, 1",
+    numara:"1120",
+    baslik:"Teheccüd Namazında Yapılan Dua",
+    metin:"Hz. Peygamber'in gece namazına kalktığında Allah'a hamd ederek göklerin ve yerin Rabbi olduğunu ifade eden bir dua okuduğu aktarılır.",
+    aciklama:"Bu rivayet, göklerin ve yerin Allah'ın hükümranlığı altında olduğunu ifade eden bir dua içeriğine sahiptir.",
+    not:"Sahih-i Buhârî, Hadis 1120. Kitap 19, Hadis 1.",
+    kaynakUrl:"https://sunnah.com/bukhari/19/1"
 },
 
 {
-kaynak:"Sahih-i Buhari",
-bolum:"Küsuf 1",
-baslik:"Güneş ve Ay Tutulması",
-metin:"Hz. Peygamber, Güneş ve Ay tutulmalarının bir insanın doğumu veya ölümü nedeniyle gerçekleşmediğini, bunların Allah'ın işaretlerinden olduğunu bildirmiştir.",
-aciklama:"Hadis, tutulmaların insanlarla ilgili olaylara bağlanmaması gerektiğini öğretir. Güneş ve Ay tutulmaları astronomide açıklanabilen doğal olaylardır.",
-not:"Sahih al-Bukhari 1040 ve devamındaki Küsuf bölümü rivayetleri.",
-kaynakUrl:"https://sunnah.com/bukhari/16"
+    kaynak:"Sahih-i Buhârî",
+    bolum:"Küsûf, 1",
+    numara:"1040",
+    baslik:"Güneş ve Ay Tutulması",
+    metin:"Hz. Peygamber, Güneş ve Ay tutulmalarının herhangi bir insanın doğumu veya ölümü nedeniyle gerçekleşmediğini, bunların Allah'ın işaretlerinden olduğunu bildirmiştir.",
+    aciklama:"Hadis, tutulmaların insanlarla ilgili olaylara bağlanmaması gerektiğini öğretir. Güneş ve Ay tutulmaları astronomide doğal olaylar olarak açıklanır.",
+    not:"Sahih-i Buhârî, Hadis 1040. Kitap 16, Hadis 1.",
+    kaynakUrl:"https://sunnah.com/bukhari:1040"
 },
 
 {
-kaynak:"Sahih-i Müslim",
-bolum:"Fezailü's-Sahabe 207",
-baslik:"Kaynak Kontrolü Gerekiyor",
-metin:"Proje dosyasında bu hadis kaynağı belirtilmiştir.",
-aciklama:"Hadisin tam metni ve numarası, kullanılan baskı veya numaralandırma sistemiyle eşleştirilmeden aktarılmamıştır. Bu nedenle burada doğrulanmamış bir söz Hz. Peygamber'e atfedilmemiştir.",
-not:"Kaynak künyesinin proje danışmanıyla kontrol edilmesi önerilir."
+    kaynak:"Sahih-i Müslim",
+    bolum:"Fedâilü's-Sahâbe",
+    numara:"2481c",
+    baslik:"Enes bin Mâlik'in Faziletleri",
+    metin:"Ümmü Süleym'in isteği üzerine Hz. Peygamber'in Enes bin Mâlik için dua ettiği aktarılır.",
+    aciklama:"Bu rivayet Enes bin Mâlik'in faziletleri hakkındadır. Astronomiyle doğrudan ilgili değildir; kaynak listesinde bulunan rivayet olarak gösterilmiştir.",
+    not:"Sahih-i Müslim 2481c. Kitap 44, Hadis 207.",
+    kaynakUrl:"https://sunnah.com/muslim/44"
 },
 
 {
-kaynak:"Tirmizi",
-bolum:"Zühd 9",
-baslik:"Kaynak Kontrolü Gerekiyor",
-metin:"Proje dosyasında bu hadis kaynağı belirtilmiştir.",
-aciklama:"Zühd bölümü genel olarak dünya hayatına bakış ve ahlak konularını içerir. Ancak verilen künyenin hangi hadis metnine karşılık geldiği doğrulanmadan metin eklenmemiştir.",
-not:"Hadis numarası ve tam kaynak bilgisi doğrulanmalıdır."
+    kaynak:"Câmiu't-Tirmizî",
+    bolum:"Zühd, 9",
+    numara:"2312",
+    baslik:"Göklerin ve Meleklerin Anlatıldığı Rivayet",
+    metin:"Ebû Zer'den aktarılan rivayette göklerin Allah'a kulluk eden meleklerle dolu olduğundan ve insanın Allah'a yönelmesinden söz edilir.",
+    aciklama:"Rivayette gökler ve meleklerle ilgili bir anlatım bulunmaktadır. Bu ifade modern astronomideki fiziksel bir gözlem olarak değerlendirilmemelidir.",
+    not:"Câmiu't-Tirmizî 2312. Kitap 36, Hadis 9. Kaynakta hasen garîb olarak belirtilmiştir.",
+    kaynakUrl:"https://sunnah.com/tirmidhi/36/9"
 },
 
 {
-kaynak:"İbn Mace",
-bolum:"Zühd 19",
-baslik:"Kaynak Kontrolü Gerekiyor",
-metin:"Proje dosyasında bu hadis kaynağı belirtilmiştir.",
-aciklama:"Sunan İbn Mace'nin güncel numaralandırmasında Zühd 19, hüzün ve ağlama konusundaki rivayetlerin bulunduğu bölümdür. Bu nedenle astronomiyle ilişkili bir hadis olduğu varsayılmamalıdır.",
-not:"Sunan İbn Mace 4190, Zühd 19. Bölüm başlığının doğrulanması için kaynak.",
-kaynakUrl:"https://sunnah.com/ibnmajah/37/91"
+    kaynak:"Sünen-i İbn Mâce",
+    bolum:"Zühd, 19",
+    numara:"4190",
+    baslik:"Gökler ve İnsanların Allah'a Yönelmesi",
+    metin:"Ebû Zer'den aktarılan rivayette göklerin meleklerle dolu olduğundan ve insanların Allah'a yönelmesinden söz edilir.",
+    aciklama:"Bu rivayet hüzün ve ağlama başlıklı bölümde yer alır. Göklerle ilgili bir anlatım içerse de astronomi kitabı veya bilimsel açıklama değildir.",
+    not:"Sünen-i İbn Mâce 4190. Kitap 37, Hadis 91.",
+    kaynakUrl:"https://sunnah.com/ibnmajah/37/91"
 }
 
 ];
+
+// EveryAyah arşivindeki ayet bazlı tilavet kayıtlarının adresini oluşturur.
+function ayetSesURL(sureNo, ayetNo) {
+    const sure = String(sureNo).padStart(3, "0");
+    const ayet = String(ayetNo).padStart(3, "0");
+    return `https://everyayah.com/data/Alafasy_128kbps/${sure}${ayet}.mp3`;
+}
+
+// Tek bir oynat tuşu kullanılır. Birden fazla ayet içeren bölümlerde
+// ses kayıtları otomatik olarak art arda çalınır.
+const tilavetOynatici = new Audio();
+let tilavetDosyalari = [];
+let tilavetSira = 0;
+let aktifSesDugmesi = null;
+
+function dugmeDurumunuGuncelle(durum) {
+    if (!aktifSesDugmesi) return;
+
+    if (durum === "playing") {
+        aktifSesDugmesi.textContent = "Ⅱ";
+        aktifSesDugmesi.setAttribute("aria-label", "Tilaveti duraklat");
+        aktifSesDugmesi.title = "Tilaveti duraklat";
+    } else {
+        aktifSesDugmesi.textContent = "🔊";
+        aktifSesDugmesi.setAttribute("aria-label", "Tilaveti dinle");
+        aktifSesDugmesi.title = "Tilaveti dinle";
+    }
+}
+
+function sesleriDurdur() {
+    tilavetOynatici.pause();
+    tilavetOynatici.removeAttribute("src");
+    tilavetOynatici.load();
+    tilavetDosyalari = [];
+    tilavetSira = 0;
+    dugmeDurumunuGuncelle("stopped");
+    aktifSesDugmesi = null;
+}
+
+function sonrakiTilavetAyetiniCal() {
+    tilavetSira++;
+
+    if (tilavetSira >= tilavetDosyalari.length) {
+        sesleriDurdur();
+        return;
+    }
+
+    tilavetOynatici.src = tilavetDosyalari[tilavetSira];
+    tilavetOynatici.play().then(() => {
+        dugmeDurumunuGuncelle("playing");
+    }).catch(() => {
+        sesleriDurdur();
+        alert("Ses kaydı oynatılamadı. İnternet bağlantını kontrol edip tekrar deneyebilirsin.");
+    });
+}
+
+tilavetOynatici.addEventListener("ended", sonrakiTilavetAyetiniCal);
+tilavetOynatici.addEventListener("error", () => {
+    if (aktifSesDugmesi) {
+        sesleriDurdur();
+        alert("Ses kaydı yüklenemedi. Biraz sonra tekrar deneyebilirsin.");
+    }
+});
+
+function ayetTilavetiOynat(buton) {
+    // Aynı tuşa yeniden basılırsa ses duraklatılır veya devam ettirilir.
+    if (aktifSesDugmesi === buton && tilavetOynatici.src) {
+        if (tilavetOynatici.paused) {
+            tilavetOynatici.play().then(() => {
+                dugmeDurumunuGuncelle("playing");
+            }).catch(() => {
+                alert("Ses kaydı yeniden başlatılamadı.");
+            });
+        } else {
+            tilavetOynatici.pause();
+            dugmeDurumunuGuncelle("paused");
+        }
+        return;
+    }
+
+    sesleriDurdur();
+    aktifSesDugmesi = buton;
+
+    try {
+        tilavetDosyalari = JSON.parse(buton.dataset.ses);
+    } catch (error) {
+        sesleriDurdur();
+        alert("Bu ayetin ses kaydı bilgisi okunamadı.");
+        return;
+    }
+
+    tilavetSira = 0;
+
+    if (!tilavetDosyalari.length) {
+        sesleriDurdur();
+        alert("Bu ayet için ses kaydı bulunamadı.");
+        return;
+    }
+
+    tilavetOynatici.src = tilavetDosyalari[0];
+    tilavetOynatici.play().then(() => {
+        dugmeDurumunuGuncelle("playing");
+    }).catch(() => {
+        sesleriDurdur();
+        alert("Ses kaydı oynatılamadı. İnternet bağlantını kontrol edip tekrar deneyebilirsin.");
+    });
+}
 
 function ayetleriGoster() {
     const alan = document.getElementById("ayetListesi");
@@ -598,8 +772,17 @@ function ayetleriGoster() {
                 <span class="tag">${ayet.sure} • ${ayet.no}. Ayet</span>
                 <h2>${ayet.baslik}</h2>
 
-                <h3>📜 Arapça Metin</h3>
-                <div class="arabic">${ayet.arapca}</div>
+                <div class="arabic-title-row">
+                    <h3>📜 Arapça Metin</h3>
+                    <button
+                        class="audio-play-button"
+                        type="button"
+                        data-ses='${JSON.stringify(ayet.ses.map(([sureNo, ayetNo]) => ayetSesURL(sureNo, ayetNo)))}'
+                        onclick="ayetTilavetiOynat(this)"
+                        aria-label="Ayetin sesli tilavetini dinle"
+                        title="Ayetin sesli tilavetini dinle">🔊</button>
+                </div>
+                <div class="arabic" lang="ar" dir="rtl">${ayet.arapca}</div>
 
                 <h3>📖 Türkçe Anlamı</h3>
                 <p>${ayet.meal}</p>
@@ -667,6 +850,7 @@ function hadisleriGoster() {
 let oncekiKaydirma = 0;
 
 function icerikAc(icerik) {
+    sesleriDurdur();
     oncekiKaydirma = window.scrollY;
 
     document.getElementById("modalIcerik").innerHTML = icerik;
@@ -682,6 +866,7 @@ function icerikAc(icerik) {
 }
 
 function kapat() {
+    sesleriDurdur();
     const modalBg = document.getElementById("modalBg");
 
     modalBg.style.display = "none";
